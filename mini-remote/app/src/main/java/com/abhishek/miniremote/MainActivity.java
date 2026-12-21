@@ -43,11 +43,14 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
 
         TextView status = findViewById(R.id.status);
-        effects = new UiEffects(this, findViewById(R.id.wave), status);
+        effects = new UiEffects(this);
         irManager = (ConsumerIrManager) getSystemService(Context.CONSUMER_IR_SERVICE);
         hasEmitter = irManager != null && irManager.hasIrEmitter();
 
         status.setText(hasEmitter ? R.string.ir_ready : R.string.ir_missing);
+        if (!hasEmitter) {
+            findViewById(R.id.statusDot).setBackgroundResource(R.drawable.bg_dot_amber);
+        }
 
         for (int[] entry : BUTTONS) {
             Button button = findViewById(entry[0]);

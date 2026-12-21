@@ -1,0 +1,260 @@
+/* Mini Remote logo — pure CSS (rendered at 1024 x 1024) */
+
+@page {
+  size: 10.667in 10.667in;
+  margin: 0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "DejaVu Sans", "Noto Sans", sans-serif;
+  background: #05070d;
+}
+
+.logo {
+  position: relative;
+  width: 1024px;
+  height: 1024px;
+  overflow: hidden;
+  background: radial-gradient(circle at 32% 18%, #17263d 0%, #0a101d 52%, #05070d 100%);
+}
+
+/* soft colour glows */
+.glow {
+  position: absolute;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+}
+.glow-a {
+  left: -180px;
+  top: -220px;
+  background: radial-gradient(circle, rgba(79, 195, 247, 0.28) 0%, rgba(79, 195, 247, 0) 68%);
+}
+.glow-b {
+  right: -200px;
+  bottom: -240px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.26) 0%, rgba(168, 85, 247, 0) 68%);
+}
+
+/* gradient ring behind the remote */
+.ring-outer {
+  position: absolute;
+  left: 202px;
+  top: 118px;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4fc3f7 0%, #7c6cf0 52%, #a855f7 100%);
+}
+.ring-inner {
+  position: absolute;
+  left: 224px;
+  top: 140px;
+  width: 576px;
+  height: 576px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 30%, #131d2e 0%, #0a0f19 78%);
+}
+
+/* IR signal arcs, top right of the remote */
+.signals {
+  position: absolute;
+  left: 600px;
+  top: 96px;
+  width: 300px;
+  height: 300px;
+}
+.arc {
+  position: absolute;
+  border-radius: 50%;
+  border: 13px solid transparent;
+  border-top-color: #4fc3f7;
+  border-right-color: #4fc3f7;
+}
+.arc-1 { left: 118px; top: 118px; width: 64px;  height: 64px;  transform: rotate(-18deg); }
+.arc-2 { left: 80px;  top: 80px;  width: 140px; height: 140px; transform: rotate(-18deg); }
+.arc-3 { left: 42px;  top: 42px;  width: 216px; height: 216px; transform: rotate(-18deg); }
+.signal-dot {
+  position: absolute;
+  left: 126px;
+  top: 126px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #4fc3f7;
+}
+
+/* remote body */
+.remote {
+  position: absolute;
+  left: 386px;
+  top: 168px;
+  width: 252px;
+  height: 492px;
+  border-radius: 64px;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, #1d293d 0%, #101826 58%, #0b111d 100%);
+}
+
+.remote-power {
+  position: absolute;
+  left: 50%;
+  top: 34px;
+  margin-left: -27px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 5px solid #ff5a5a;
+}
+.remote-power-bar {
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  margin-left: -3px;
+  width: 6px;
+  height: 26px;
+  border-radius: 3px;
+  background: #ff5a5a;
+}
+
+.remote-row {
+  position: absolute;
+  left: 0;
+  top: 112px;
+  width: 100%;
+  height: 20px;
+  text-align: center;
+}
+.remote-dot {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  margin: 0 13px;
+  border-radius: 50%;
+  background: #4fc3f7;
+  vertical-align: top;
+}
+.remote-dot.violet { background: #a855f7; }
+
+/* big circular D-pad */
+.dpad {
+  position: absolute;
+  left: 50%;
+  top: 150px;
+  margin-left: -98px;
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  background: #131b29;
+  border: 2px solid #223047;
+}
+.dpad-ok {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-left: -41px;
+  margin-top: -41px;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 4px solid #a855f7;
+  color: #c084fc;
+  font-size: 27px;
+  font-weight: bold;
+  line-height: 78px;
+  text-align: center;
+  background: #0d0918;
+}
+.chev {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+}
+.chev-up    { left: 50%; top: 16px;  margin-left: -11px; border-bottom: 15px solid #9fb3c8; }
+.chev-down  { left: 50%; bottom: 16px; margin-left: -11px; border-top: 15px solid #9fb3c8; }
+.chev-left  { left: 15px; top: 50%; margin-top: -9px; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-right: 15px solid #9fb3c8; border-left: none; }
+.chev-right { right: 15px; top: 50%; margin-top: -9px; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 15px solid #9fb3c8; border-right: none; }
+
+.remote-bottom {
+  position: absolute;
+  left: 0;
+  top: 368px;
+  width: 100%;
+  height: 100px;
+}
+.vol-pill {
+  position: absolute;
+  left: 26px;
+  top: 0;
+  width: 52px;
+  height: 100px;
+  border-radius: 26px;
+  background: #0d1420;
+  border: 2px solid #223047;
+  color: #dbe7f3;
+  font-size: 23px;
+  line-height: 31px;
+  text-align: center;
+}
+.vol-pill span { display: block; }
+.vol-mid {
+  width: 20px;
+  height: 5px;
+  margin: 13px auto 14px auto;
+  border-radius: 3px;
+  background: #4fc3f7;
+}
+.remote-apps {
+  position: absolute;
+  right: 26px;
+  top: 12px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #0d1420;
+  border: 2px solid #223047;
+  text-align: center;
+}
+.remote-apps i {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin: 17px 3px 0 3px;
+  border-radius: 4px;
+  background: #4fc3f7;
+}
+.remote-apps .s2 { background: #a855f7; }
+.remote-apps .s3 { background: #fbbf24; }
+.remote-apps .s4 { background: #34d399; }
+
+/* wordmark */
+.wordmark {
+  position: absolute;
+  left: 0;
+  top: 768px;
+  width: 1024px;
+  text-align: center;
+  color: #f2f7fc;
+  font-size: 66px;
+  font-weight: bold;
+  letter-spacing: 14px;
+}
+.tagline {
+  position: absolute;
+  left: 0;
+  top: 858px;
+  width: 1024px;
+  text-align: center;
+  color: #4fc3f7;
+  font-size: 29px;
+  font-weight: bold;
+  letter-spacing: 10px;
+}
