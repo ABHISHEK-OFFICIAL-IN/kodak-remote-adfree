@@ -3,7 +3,7 @@
 Chhota, ad-free Android remote jo phone ke **IR blaster** se seedha TV ko command bhejta hai.
 Koi Bluetooth, WiFi, internet ya analytics nahi.
 
-## UI / UX (v1.2)
+## UI / UX (v1.3)
 - Premium dark design: bada circular D-pad (purple OK ring), power/status/settings top row, back/home row, volume pill
 - Neon cyan/violet glow sirf press state par — halka aur fast
 - Feedback lightweight rakha gaya hai: pre-generated click sound (2 KB wav) + 20 ms haptic, koi animation/tone-generator overhead nahi

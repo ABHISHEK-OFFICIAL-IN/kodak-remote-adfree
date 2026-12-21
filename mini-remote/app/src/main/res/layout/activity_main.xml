@@ -23,9 +23,11 @@
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:background="@drawable/bg_btn_circle_red"
+                android:drawableTop="@drawable/ic_power"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
-                android:text="⏻"
+                android:padding="0dp"
+                android:text=""
                 android:textColor="#FF6B6B"
                 android:textSize="24sp"
                 android:textStyle="bold" />
