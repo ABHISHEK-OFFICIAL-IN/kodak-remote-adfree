@@ -253,10 +253,23 @@
                 android:textColor="#D7E1EC"
                 android:textSize="22sp" />
 
-            <Space
+            <Button
+                android:id="@+id/btnType"
                 android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_weight="1" />
+                android:layout_height="match_parent"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_btn_pill"
+                android:contentDescription="Type text and send to TV"
+                android:elevation="6dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:stateListAnimator="@animator/btn_elev"
+                android:text="TYPE"
+                android:textColor="#4FC3F7"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
             <Button
                 android:id="@+id/btnHome"
@@ -498,5 +511,9 @@
     <include
         android:id="@+id/pageGuide"
         layout="@layout/page_guide"
+        android:visibility="gone" />
+    <include
+        android:id="@+id/pageType"
+        layout="@layout/page_type"
         android:visibility="gone" />
 </FrameLayout>

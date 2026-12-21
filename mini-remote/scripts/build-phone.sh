@@ -33,7 +33,7 @@ aapt2 link -o "$OUT/app-unsigned.apk" -I "$AJAR" \
     --manifest "$OUT/AndroidManifest.xml" \
     --java "$OUT/gen" \
     --min-sdk-version 21 --target-sdk-version 35 \
-    --version-code 6 --version-name 1.5 \
+    --version-code 7 --version-name 1.6 \
     --auto-add-overlay \
     "$OUT/res.zip"
 

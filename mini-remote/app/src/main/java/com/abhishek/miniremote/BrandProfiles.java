@@ -41,6 +41,8 @@ final class BrandProfiles {
         final int leaderMark;
         final int leaderSpace;
         final int[] codes = new int[CODE_COUNT];
+        /** Direct letter IR codes a-z; -1 unless a brand set really has them. */
+        final int[] letterCodes = new int[26];
 
         Brand(String key, String name, int address, int leaderMark, int leaderSpace) {
             this.key = key;
@@ -49,6 +51,12 @@ final class BrandProfiles {
             this.leaderMark = leaderMark;
             this.leaderSpace = leaderSpace;
             Arrays.fill(codes, -1);
+            Arrays.fill(letterCodes, -1);
+        }
+
+        int letterCode(char c) {
+            int index = Character.toLowerCase(c) - 'a';
+            return (index >= 0 && index < 26) ? letterCodes[index] : -1;
         }
     }
 

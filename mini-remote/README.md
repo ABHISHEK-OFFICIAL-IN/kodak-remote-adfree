@@ -3,8 +3,11 @@
 Chhota, ad-free Android remote jo phone ke **IR blaster** se seedha TV ko command bhejta hai.
 Koi Bluetooth, WiFi, internet ya analytics nahi.
 
-## UI / UX (v1.5)
+## UI / UX (v1.6)
 - Premium Dark refined: bada circular D-pad (purple OK ring), 3D raised buttons high-contrast borders ke saath
+- **TYPE & SEND page:** bada text box + 🎤 voice likhai (hi-IN) + quick chips; "POINT AT TV → SEND" dabane par
+  IR se bhejta hai — digits/PIN sequence me, letters sirf tab jab brand ke letter codes hon
+  (Thomson par letters ke verified code nahi hain, isliye saaf toast aata hai, galat code nahi jata)
 - **10 fixes:** number pad page (0–9 + SEND), press-and-hold repeat (Vol/CH/d-pad),
   asli App Settings (sound/vibration/bada-text/repeat 1–4; gear ab yahi kholta hai, TV Settings code "TV SETUP" button par),
   brand select (Thomson/Kodak, Samsung, LG) + Test Power, IR Guide page,

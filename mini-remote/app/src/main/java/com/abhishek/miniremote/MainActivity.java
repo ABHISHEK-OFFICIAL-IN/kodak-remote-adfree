@@ -1,26 +1,35 @@
 package com.abhishek.miniremote;
 
+import android.Manifest;
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.hardware.ConsumerIrManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.speech.RecognizerIntent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class MainActivity extends Activity {
 
     private static final int POWER_HOLD_MS = 600;
     private static final int REPEAT_FIRST_MS = 500;
     private static final int REPEAT_EVERY_MS = 350;
+    private static final int REQ_VOICE_PERMISSION = 42;
+    private static final int REQ_SPEECH = 43;
 
     private ConsumerIrManager irManager;
     private boolean hasEmitter;
@@ -39,11 +48,13 @@ public class MainActivity extends Activity {
     private View pageSettingsView;
     private View pageBrandView;
     private View pageGuideView;
+    private View pageTypeView;
     private View currentPage;
 
     private TextView txtNumberDisplay;
     private TextView txtRepeatValue;
     private TextView txtCurrentBrand;
+    private EditText txtTypeInput;
     private Button brandTestButton;
 
     private final StringBuilder numberText = new StringBuilder();
@@ -65,11 +76,13 @@ public class MainActivity extends Activity {
         pageSettingsView = findViewById(R.id.pageSettings);
         pageBrandView = findViewById(R.id.pageBrand);
         pageGuideView = findViewById(R.id.pageGuide);
+        pageTypeView = findViewById(R.id.pageType);
         currentPage = pageRemoteView;
 
         txtNumberDisplay = findViewById(R.id.txtNumberDisplay);
         txtRepeatValue = findViewById(R.id.txtRepeatValue);
         txtCurrentBrand = findViewById(R.id.txtCurrentBrand);
+        txtTypeInput = findViewById(R.id.txtTypeInput);
 
         effects = new UiEffects(this);
         effects.configure(prefs.getBoolean("sound", true), prefs.getBoolean("haptic", true));
@@ -94,6 +107,7 @@ public class MainActivity extends Activity {
         wireNumbers();
         wireSettings();
         wireBrand();
+        wireType();
 
         txtCurrentBrand.setText(brand.name);
         txtRepeatValue.setText(String.valueOf(getRepeatCount()));
@@ -140,6 +154,7 @@ public class MainActivity extends Activity {
         addBigText(R.id.btnPrime, 12f);
         addBigText(R.id.btnSource, 11f);
         addBigText(R.id.btnNumbers, 14f);
+        addBigText(R.id.btnType, 13f);
         addBigText(R.id.btnMute, 12f);
         addBigText(R.id.btnYouTube, 12f);
         addBigText(R.id.btnSonyLiv, 12f);
@@ -247,6 +262,10 @@ public class MainActivity extends Activity {
             effects.playNormal(v);
             showPage(pageNumbersView);
         });
+        findViewById(R.id.btnType).setOnClickListener(v -> {
+            effects.playNormal(v);
+            showPage(pageTypeView);
+        });
         findViewById(R.id.btnBackSettings).setOnClickListener(v -> {
             effects.playNormal(v);
             showPage(pageRemoteView);
@@ -260,6 +279,10 @@ public class MainActivity extends Activity {
             showPage(pageSettingsView);
         });
         findViewById(R.id.btnBackNumbers).setOnClickListener(v -> {
+            effects.playNormal(v);
+            showPage(pageRemoteView);
+        });
+        findViewById(R.id.btnBackType).setOnClickListener(v -> {
             effects.playNormal(v);
             showPage(pageRemoteView);
         });
@@ -324,10 +347,6 @@ public class MainActivity extends Activity {
             Toast.makeText(this, "Pehle number dabao", Toast.LENGTH_SHORT).show();
             return;
         }
-        final int address = brand.address;
-        final int repeats = getRepeatCount();
-        final int leaderMark = brand.leaderMark;
-        final int leaderSpace = brand.leaderSpace;
         final int[] codes = new int[numberText.length()];
         for (int i = 0; i < numberText.length(); i++) {
             int digit = numberText.charAt(i) - '0';
@@ -337,20 +356,7 @@ public class MainActivity extends Activity {
                 return;
             }
         }
-        irSender.postSequence(() -> {
-            for (int code : codes) {
-                if (!doTransmit(address, code, repeats, leaderMark, leaderSpace)) {
-                    runOnUiThread(() -> Toast.makeText(this, R.string.ir_error, Toast.LENGTH_SHORT).show());
-                    break;
-                }
-                try {
-                    Thread.sleep(90);
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                    break;
-                }
-            }
-        });
+        sendCodeSequence(codes);
     }
 
     private void wireSettings() {
@@ -426,10 +432,172 @@ public class MainActivity extends Activity {
         }
     }
 
+    // ------------------------------------------------------------ typing / voice
+
+    private void wireType() {
+        Button send = findViewById(R.id.btnTypeSend);
+        addBigTextButton(send, 15f);
+        send.setOnClickListener(v -> {
+            effects.playNormal(v);
+            sendTypedText();
+        });
+
+        findViewById(R.id.btnVoice).setOnClickListener(v -> {
+            effects.playNormal(v);
+            if (checkSelfPermission(Manifest.permission.RECORD_AUDIO)
+                    != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(
+                        new String[]{Manifest.permission.RECORD_AUDIO},
+                        REQ_VOICE_PERMISSION);
+            } else {
+                startVoiceInput();
+            }
+        });
+
+        wireChip(R.id.btnChipYouTube, "YouTube");
+        wireChip(R.id.btnChipPrime, "Prime Video");
+        wireChip(R.id.btnChipSony, "SonyLIV");
+        wireChip(R.id.btnChipGoogle, "Google");
+    }
+
+    private void wireChip(int viewId, final String text) {
+        findViewById(viewId).setOnClickListener(v -> {
+            effects.playNormal(v);
+            txtTypeInput.setText(text);
+            txtTypeInput.setSelection(txtTypeInput.length());
+        });
+    }
+
+    private void startVoiceInput() {
+        Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN");
+        intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Bolo…");
+        try {
+            startActivityForResult(intent, REQ_SPEECH);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, "Is phone me voice input nahi mila", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQ_VOICE_PERMISSION) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                startVoiceInput();
+            } else {
+                Toast.makeText(this, "Mic permission nahi mili — voice nahi chalega", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_SPEECH && resultCode == RESULT_OK && data != null) {
+            ArrayList<String> results =
+                    data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+            if (results != null && !results.isEmpty()) {
+                String text = results.get(0);
+                if (text != null) {
+                    if (text.length() > 40) {
+                        text = text.substring(0, 40);
+                    }
+                    txtTypeInput.setText(text);
+                    txtTypeInput.setSelection(txtTypeInput.length());
+                }
+            }
+        }
+    }
+
+    private void sendTypedText() {
+        String raw = txtTypeInput.getText().toString().trim();
+        if (raw.isEmpty()) {
+            Toast.makeText(this, "Pehle kuch likho", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        boolean allDigits = true;
+        for (int i = 0; i < raw.length(); i++) {
+            char c = raw.charAt(i);
+            if (!Character.isDigit(c) && c != ' ') {
+                allDigits = false;
+                break;
+            }
+        }
+
+        if (allDigits) {
+            String digits = raw.replace(" ", "");
+            int[] codes = new int[digits.length()];
+            for (int i = 0; i < digits.length(); i++) {
+                int digit = digits.charAt(i) - '0';
+                codes[i] = brand.codes[BrandProfiles.DIGIT_0 + digit];
+                if (codes[i] < 0) {
+                    Toast.makeText(this, "Is brand ke number codes nahi mile", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+            }
+            sendCodeSequence(codes);
+            return;
+        }
+
+        int[] codes = new int[raw.length()];
+        int count = 0;
+        for (int i = 0; i < raw.length(); i++) {
+            char c = raw.charAt(i);
+            if (c == ' ') {
+                continue;
+            }
+            int code;
+            if (Character.isDigit(c)) {
+                code = brand.codes[BrandProfiles.DIGIT_0 + (c - '0')];
+            } else if (Character.isLetter(c)) {
+                code = brand.letterCode(c);
+            } else {
+                continue;
+            }
+            if (code < 0) {
+                Toast.makeText(this,
+                        "Is brand ke letter codes nahi hain — letters TV par D-pad se likho. Number/PIN chalega.",
+                        Toast.LENGTH_LONG).show();
+                return;
+            }
+            codes[count++] = code;
+        }
+        sendCodeSequence(Arrays.copyOf(codes, count));
+    }
+
+    private void sendCodeSequence(final int[] codes) {
+        if (codes.length == 0) {
+            return;
+        }
+        final int address = brand.address;
+        final int repeats = getRepeatCount();
+        final int leaderMark = brand.leaderMark;
+        final int leaderSpace = brand.leaderSpace;
+        irSender.postSequence(() -> {
+            for (int code : codes) {
+                if (!doTransmit(address, code, repeats, leaderMark, leaderSpace)) {
+                    runOnUiThread(() -> Toast.makeText(this, R.string.ir_error, Toast.LENGTH_SHORT).show());
+                    break;
+                }
+                try {
+                    Thread.sleep(90);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
+            }
+        });
+    }
+
     // ------------------------------------------------------------------ pages
 
     private void showPage(View page) {
-        View[] pages = {pageRemoteView, pageNumbersView, pageSettingsView, pageBrandView, pageGuideView};
+        View[] pages = {pageRemoteView, pageNumbersView, pageSettingsView,
+                pageBrandView, pageGuideView, pageTypeView};
         for (View p : pages) {
             p.setVisibility(p == page ? View.VISIBLE : View.GONE);
         }
