@@ -3,13 +3,17 @@
 Chhota, ad-free Android remote jo phone ke **IR blaster** se seedha TV ko command bhejta hai.
 Koi Bluetooth, WiFi, internet ya analytics nahi.
 
-## UI / UX (v1.4)
-- Premium dark design: bada circular D-pad (purple OK ring), power/status/settings top row, back/home row, volume pill
-- Buttons par **high-contrast borders + 3D raised effect** (gradient fill, bright stroke, elevation shadow; press par glow + sink)
-- Glow sirf press state par — halka aur fast
-- Feedback lightweight rakha gaya hai: pre-generated click sound (2 KB wav) + 20 ms haptic, koi animation/tone-generator overhead nahi
-- Status prime pill me green dot (IR na ho to amber dot)
-- **IR logic unchanged** — `NecEncoder` aur command table wahi hai
+## UI / UX (v1.5)
+- Premium Dark refined: bada circular D-pad (purple OK ring), 3D raised buttons high-contrast borders ke saath
+- **10 fixes:** number pad page (0–9 + SEND), press-and-hold repeat (Vol/CH/d-pad),
+  asli App Settings (sound/vibration/bada-text/repeat 1–4; gear ab yahi kholta hai, TV Settings code "TV SETUP" button par),
+  brand select (Thomson/Kodak, Samsung, LG) + Test Power, IR Guide page,
+  CH pill right side, alag feedback sounds (tick/mute/power) + Power 600 ms hold protection,
+  fully responsive layout (bina scroll), TalkBack labels + 48dp targets,
+  background IR thread queue cap 2 (tez taps par no lag)
+- Note: Thomson/Kodak ke number/CH code public verified nahi mile — us brand par woh buttons
+  saaf toast dikhayenge; LG/Samsung verified tables se un par number/CH chalega (Samsung par pehle Test karein)
+- NEC codes aur `NecEncoder` frame format wahi hai; Samsung ke liye short-leader variant add kiya gaya
 - Build phone (Termux) par bhi ho sakta hai: `scripts/build-phone.sh` (aapt2 + javac + D8 + apksigner, sab aarch64)
 
 ## Logo (CSS se bana)

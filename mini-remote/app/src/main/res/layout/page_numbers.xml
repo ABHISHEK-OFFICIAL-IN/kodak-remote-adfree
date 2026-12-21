@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnBackNumbers"
+            android:layout_width="100dp"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_btn_pill"
+            android:contentDescription="Back to remote"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:text="← Back"
+            android:textColor="#D7E1EC"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:text="NUMBER PAD"
+            android:textColor="#EEF4FB"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtNumberDisplay"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_vol_pill"
+        android:gravity="center"
+        android:text="—"
+        android:textColor="#EEF4FB"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnNum1"
+            style="@style/NumButton"
+            android:layout_marginEnd="6dp"
+            android:contentDescription="Number 1"
+            android:text="1" />
+
+        <Button
+            android:id="@+id/btnNum2"
+            style="@style/NumButton"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:contentDescription="Number 2"
+            android:text="2" />
+
+        <Button
+            android:id="@+id/btnNum3"
+            style="@style/NumButton"
+            android:layout_marginStart="6dp"
+            android:contentDescription="Number 3"
+            android:text="3" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnNum4"
+            style="@style/NumButton"
+            android:layout_marginEnd="6dp"
+            android:contentDescription="Number 4"
+            android:text="4" />
+
+        <Button
+            android:id="@+id/btnNum5"
+            style="@style/NumButton"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:contentDescription="Number 5"
+            android:text="5" />
+
+        <Button
+            android:id="@+id/btnNum6"
+            style="@style/NumButton"
+            android:layout_marginStart="6dp"
+            android:contentDescription="Number 6"
+            android:text="6" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnNum7"
+            style="@style/NumButton"
+            android:layout_marginEnd="6dp"
+            android:contentDescription="Number 7"
+            android:text="7" />
+
+        <Button
+            android:id="@+id/btnNum8"
+            style="@style/NumButton"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:contentDescription="Number 8"
+            android:text="8" />
+
+        <Button
+            android:id="@+id/btnNum9"
+            style="@style/NumButton"
+            android:layout_marginStart="6dp"
+            android:contentDescription="Number 9"
+            android:text="9" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnNumClear"
+            style="@style/NumButton"
+            android:layout_marginEnd="6dp"
+            android:contentDescription="Clear number"
+            android:text="C"
+            android:textColor="#FF8A80" />
+
+        <Button
+            android:id="@+id/btnNum0"
+            style="@style/NumButton"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:contentDescription="Number 0"
+            android:text="0" />
+
+        <Button
+            android:id="@+id/btnNumDelete"
+            style="@style/NumButton"
+            android:layout_marginStart="6dp"
+            android:contentDescription="Delete last digit"
+            android:text="DEL"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnNumSend"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_btn_pill_violet"
+        android:contentDescription="Send entered number to TV"
+        android:elevation="6dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:stateListAnimator="@animator/btn_elev"
+        android:text="SEND NUMBER"
+        android:textColor="#E9D5FF"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:text="Number dabate hi TV par jayega. SEND poora number dubara bhejta hai."
+        android:textColor="#7A8B9C"
+        android:textSize="12sp" />
+</LinearLayout>

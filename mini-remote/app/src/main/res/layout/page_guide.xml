@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnBackGuide"
+                android:layout_width="100dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_btn_pill"
+                android:contentDescription="Back"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:text="← Back"
+                android:textColor="#D7E1EC"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:text="IR GUIDE"
+                android:textColor="#EEF4FB"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtGuideStatus"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_vol_pill"
+            android:gravity="center"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="Checking IR…"
+            android:textColor="#EEF4FB"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:lineSpacingMultiplier="1.35"
+            android:text="Ye app phone ke upar wale IR LED (infrared blaster) se TV ko signal bhejta hai — bilkul asli remote ki tarah. Bluetooth ya WiFi ki isme zarurat nahi."
+            android:textColor="#C3D0DE"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:lineSpacingMultiplier="1.35"
+            android:text="• Phone ke top edge par chhota dark LED window dekho — wahi IR blaster hai."
+            android:textColor="#C3D0DE"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:lineSpacingMultiplier="1.35"
+            android:text="• Zyada tar naye phones me IR nahi hota. Sirf kuch models me hota hai."
+            android:textColor="#C3D0DE"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:lineSpacingMultiplier="1.35"
+            android:text="• Agar phone me IR nahi hai to USB-C ya Bluetooth IR blaster try karo (phone use support kare to)."
+            android:textColor="#C3D0DE"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:lineSpacingMultiplier="1.35"
+            android:text="• Signal bhejte waqt phone ko TV ki seedh me point karo — IR ko line-of-sight chahiye."
+            android:textColor="#C3D0DE"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:lineSpacingMultiplier="1.35"
+            android:text="Ye Mini Remote sirf IR par chalta hai. WiFi remote pair karne ke liye original ad-free app use karo."
+            android:textColor="#7A8B9C"
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>

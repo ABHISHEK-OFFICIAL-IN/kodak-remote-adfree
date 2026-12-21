@@ -7,4 +7,18 @@
         <item name="android:navigationBarColor">#05070D</item>
         <item name="android:statusBarColor">#05070D</item>
     </style>
+
+    <style name="NumButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_btn_pill</item>
+        <item name="android:elevation">6dp</item>
+        <item name="android:stateListAnimator">@animator/btn_elev</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:textColor">#E8EEF7</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 </resources>

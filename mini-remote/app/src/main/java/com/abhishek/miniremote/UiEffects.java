@@ -10,14 +10,20 @@ import android.os.Vibrator;
 import android.view.View;
 
 /**
- * Lightweight UI-only feedback: pre-generated click sound + 20 ms haptic.
- * No animations or tone hardware — instant response, contains no IR logic.
+ * Lightweight per-button feedback: distinct generated sounds
+ * (tick / mute / power) plus haptic pulses. No animations.
+ * Sound and haptic can be switched off from Settings.
  */
 final class UiEffects {
 
     private final SoundPool sounds;
-    private final int clickId;
+    private final int tickId;
+    private final int muteId;
+    private final int powerId;
     private final Vibrator vibrator;
+
+    private boolean soundOn = true;
+    private boolean hapticOn = true;
 
     UiEffects(Activity activity) {
         SoundPool pool = new SoundPool.Builder()
@@ -28,22 +34,46 @@ final class UiEffects {
                         .build())
                 .build();
         this.sounds = pool;
-        this.clickId = pool.load(activity, R.raw.click, 1);
+        this.tickId = pool.load(activity, R.raw.click, 1);
+        this.muteId = pool.load(activity, R.raw.mute, 1);
+        this.powerId = pool.load(activity, R.raw.power, 1);
         this.vibrator = (Vibrator) activity.getSystemService(Context.VIBRATOR_SERVICE);
     }
 
-    void play(View button) {
-        try {
-            sounds.play(clickId, 0.5f, 0.5f, 1, 0, 1.0f);
-        } catch (RuntimeException ignored) {
-            // Sound is cosmetic — never block the IR send.
-        }
+    void configure(boolean sound, boolean haptic) {
+        this.soundOn = sound;
+        this.hapticOn = haptic;
+    }
 
-        if (vibrator != null && vibrator.hasVibrator()) {
+    void play(View button) {
+        playNormal(button);
+    }
+
+    void playNormal(View button) {
+        play(tickId, 0.5f, 20);
+    }
+
+    void playMute(View button) {
+        play(muteId, 0.7f, 35);
+    }
+
+    void playPower(View button) {
+        play(powerId, 0.9f, 120);
+    }
+
+    private void play(int soundId, float volume, int vibrateMs) {
+        if (soundOn) {
+            try {
+                sounds.play(soundId, volume, volume, 1, 0, 1.0f);
+            } catch (RuntimeException ignored) {
+                // Sound is cosmetic — never block the IR send.
+            }
+        }
+        if (hapticOn && vibrator != null && vibrator.hasVibrator()) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                vibrator.vibrate(VibrationEffect.createOneShot(20, VibrationEffect.DEFAULT_AMPLITUDE));
+                vibrator.vibrate(VibrationEffect.createOneShot(vibrateMs, VibrationEffect.DEFAULT_AMPLITUDE));
             } else {
-                vibrator.vibrate(20);
+                vibrator.vibrate(vibrateMs);
             }
         }
     }

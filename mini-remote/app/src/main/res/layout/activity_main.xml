@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_gradient"
-    android:fillViewport="true">
+    android:background="@drawable/bg_gradient">
 
+    <!-- ================= REMOTE PAGE ================= -->
     <LinearLayout
+        android:id="@+id/pageRemote"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- top row: power / status pill / settings -->
+        <!-- top row: power / status pill / app settings -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="56dp"
@@ -20,27 +21,31 @@
 
             <Button
                 android:id="@+id/btnPower"
-                android:elevation="6dp"
-                android:stateListAnimator="@animator/btn_elev"
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:background="@drawable/bg_btn_circle_red"
+                android:contentDescription="Power, hold to use"
                 android:drawableTop="@drawable/ic_power"
+                android:elevation="6dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
                 android:padding="0dp"
+                android:stateListAnimator="@animator/btn_elev"
                 android:text=""
                 android:textColor="#FF6B6B"
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
             <LinearLayout
+                android:id="@+id/statusPill"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:layout_marginEnd="10dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_status_outer"
+                android:clickable="true"
+                android:focusable="true"
                 android:orientation="vertical"
                 android:padding="2dp">
 
@@ -73,19 +78,20 @@
 
             <Button
                 android:id="@+id/btnSettings"
-                android:elevation="6dp"
-                android:stateListAnimator="@animator/btn_elev"
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:background="@drawable/bg_btn_circle"
+                android:contentDescription="App settings"
+                android:elevation="6dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
+                android:stateListAnimator="@animator/btn_elev"
                 android:text="⚙"
                 android:textColor="#D7E1EC"
                 android:textSize="22sp" />
         </LinearLayout>
 
-        <!-- second row: prime / source / sonyliv -->
+        <!-- second row: prime / source / numbers -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="58dp"
@@ -95,15 +101,16 @@
 
             <Button
                 android:id="@+id/btnPrime"
-                android:elevation="6dp"
-                android:stateListAnimator="@animator/btn_elev"
                 android:layout_width="0dp"
                 android:layout_height="52dp"
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_btn_pill"
+                android:contentDescription="Prime Video"
+                android:elevation="6dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
+                android:stateListAnimator="@animator/btn_elev"
                 android:text="PRIME"
                 android:textColor="#D7E1EC"
                 android:textSize="12sp"
@@ -111,123 +118,137 @@
 
             <Button
                 android:id="@+id/btnSource"
-                android:elevation="6dp"
-                android:stateListAnimator="@animator/btn_elev"
                 android:layout_width="58dp"
                 android:layout_height="58dp"
                 android:background="@drawable/bg_btn_circle"
+                android:contentDescription="Source"
+                android:elevation="6dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
+                android:stateListAnimator="@animator/btn_elev"
                 android:text="SRC"
                 android:textColor="#AEBCCB"
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
             <Button
-                android:id="@+id/btnSonyLiv"
-                android:elevation="6dp"
-                android:stateListAnimator="@animator/btn_elev"
+                android:id="@+id/btnNumbers"
                 android:layout_width="0dp"
                 android:layout_height="52dp"
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_btn_pill"
+                android:contentDescription="Number pad"
+                android:elevation="6dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
-                android:text="SONYLIV"
+                android:stateListAnimator="@animator/btn_elev"
+                android:text="123"
                 android:textColor="#D7E1EC"
-                android:textSize="12sp"
+                android:textSize="14sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- D-pad -->
+        <!-- D-pad (flexible area, no scrolling) -->
         <FrameLayout
-            android:layout_width="300dp"
-            android:layout_height="300dp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_dpad">
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1">
 
-            <Button
-                android:id="@+id/btnUp"
-                android:layout_width="90dp"
-                android:layout_height="56dp"
-                android:layout_gravity="top|center_horizontal"
-                android:background="@drawable/bg_btn_chevron"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:text="⌃"
-                android:textColor="#C3D0DE"
-                android:textSize="26sp" />
-
-            <Button
-                android:id="@+id/btnDown"
-                android:layout_width="90dp"
-                android:layout_height="56dp"
-                android:layout_gravity="bottom|center_horizontal"
-                android:background="@drawable/bg_btn_chevron"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:text="⌄"
-                android:textColor="#C3D0DE"
-                android:textSize="26sp" />
-
-            <Button
-                android:id="@+id/btnLeft"
-                android:layout_width="56dp"
-                android:layout_height="90dp"
-                android:layout_gravity="center_vertical|start"
-                android:background="@drawable/bg_btn_chevron"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:text="‹"
-                android:textColor="#C3D0DE"
-                android:textSize="30sp" />
-
-            <Button
-                android:id="@+id/btnRight"
-                android:layout_width="56dp"
-                android:layout_height="90dp"
-                android:layout_gravity="center_vertical|end"
-                android:background="@drawable/bg_btn_chevron"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:text="›"
-                android:textColor="#C3D0DE"
-                android:textSize="30sp" />
-
-            <Button
-                android:id="@+id/btnOk"
-                android:elevation="6dp"
-                android:stateListAnimator="@animator/btn_elev"
-                android:layout_width="112dp"
-                android:layout_height="112dp"
+            <FrameLayout
+                android:layout_width="260dp"
+                android:layout_height="260dp"
                 android:layout_gravity="center"
-                android:background="@drawable/bg_btn_ok"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:text="OK"
-                android:textColor="#C084FC"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:background="@drawable/bg_dpad">
+
+                <Button
+                    android:id="@+id/btnUp"
+                    android:layout_width="90dp"
+                    android:layout_height="56dp"
+                    android:layout_gravity="top|center_horizontal"
+                    android:background="@drawable/bg_btn_chevron"
+                    android:contentDescription="Up"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="⌃"
+                    android:textColor="#C3D0DE"
+                    android:textSize="26sp" />
+
+                <Button
+                    android:id="@+id/btnDown"
+                    android:layout_width="90dp"
+                    android:layout_height="56dp"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:background="@drawable/bg_btn_chevron"
+                    android:contentDescription="Down"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="⌄"
+                    android:textColor="#C3D0DE"
+                    android:textSize="26sp" />
+
+                <Button
+                    android:id="@+id/btnLeft"
+                    android:layout_width="56dp"
+                    android:layout_height="90dp"
+                    android:layout_gravity="center_vertical|start"
+                    android:background="@drawable/bg_btn_chevron"
+                    android:contentDescription="Left"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="‹"
+                    android:textColor="#C3D0DE"
+                    android:textSize="30sp" />
+
+                <Button
+                    android:id="@+id/btnRight"
+                    android:layout_width="56dp"
+                    android:layout_height="90dp"
+                    android:layout_gravity="center_vertical|end"
+                    android:background="@drawable/bg_btn_chevron"
+                    android:contentDescription="Right"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="›"
+                    android:textColor="#C3D0DE"
+                    android:textSize="30sp" />
+
+                <Button
+                    android:id="@+id/btnOk"
+                    android:layout_width="112dp"
+                    android:layout_height="112dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_btn_ok"
+                    android:contentDescription="OK"
+                    android:elevation="6dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:stateListAnimator="@animator/btn_elev"
+                    android:text="OK"
+                    android:textColor="#C084FC"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
         </FrameLayout>
 
         <!-- back / home -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="10dp"
             android:orientation="horizontal">
 
             <Button
                 android:id="@+id/btnBack"
-                android:elevation="6dp"
-                android:stateListAnimator="@animator/btn_elev"
                 android:layout_width="110dp"
                 android:layout_height="match_parent"
                 android:background="@drawable/bg_btn_pill"
+                android:contentDescription="Back"
+                android:elevation="6dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
+                android:stateListAnimator="@animator/btn_elev"
                 android:text="↩"
                 android:textColor="#D7E1EC"
                 android:textSize="22sp" />
@@ -239,23 +260,24 @@
 
             <Button
                 android:id="@+id/btnHome"
-                android:elevation="6dp"
-                android:stateListAnimator="@animator/btn_elev"
                 android:layout_width="110dp"
                 android:layout_height="match_parent"
                 android:background="@drawable/bg_btn_pill"
+                android:contentDescription="Home"
+                android:elevation="6dp"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
+                android:stateListAnimator="@animator/btn_elev"
                 android:text="⌂"
                 android:textColor="#D7E1EC"
                 android:textSize="22sp" />
         </LinearLayout>
 
-        <!-- bottom: volume pill + middle buttons -->
+        <!-- bottom: volume pill + middle grid + channel pill -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="178dp"
-            android:layout_marginTop="14dp"
+            android:layout_height="190dp"
+            android:layout_marginTop="12dp"
             android:orientation="horizontal">
 
             <LinearLayout
@@ -270,6 +292,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_btn_chevron"
+                    android:contentDescription="Volume up, hold to repeat"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:text="+"
@@ -294,6 +317,7 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_btn_chevron"
+                    android:contentDescription="Volume down, hold to repeat"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
                     android:text="-"
@@ -317,15 +341,16 @@
 
                     <Button
                         android:id="@+id/btnMute"
-                        android:elevation="6dp"
-                        android:stateListAnimator="@animator/btn_elev"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
                         android:background="@drawable/bg_btn_pill"
+                        android:contentDescription="Mute"
+                        android:elevation="6dp"
                         android:minWidth="0dp"
                         android:minHeight="0dp"
+                        android:stateListAnimator="@animator/btn_elev"
                         android:text="MUTE"
                         android:textColor="#D7E1EC"
                         android:textSize="12sp"
@@ -333,16 +358,59 @@
 
                     <Button
                         android:id="@+id/btnYouTube"
-                        android:elevation="6dp"
-                        android:stateListAnimator="@animator/btn_elev"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
                         android:background="@drawable/bg_btn_pill"
+                        android:contentDescription="YouTube"
+                        android:elevation="6dp"
                         android:minWidth="0dp"
                         android:minHeight="0dp"
+                        android:stateListAnimator="@animator/btn_elev"
                         android:text="YOUTUBE"
+                        android:textColor="#D7E1EC"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnSonyLiv"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_pill"
+                        android:contentDescription="SonyLiv"
+                        android:elevation="6dp"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:stateListAnimator="@animator/btn_elev"
+                        android:text="SONYLIV"
+                        android:textColor="#D7E1EC"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnTvSetup"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_btn_pill"
+                        android:contentDescription="TV setup menu"
+                        android:elevation="6dp"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:stateListAnimator="@animator/btn_elev"
+                        android:text="TV SETUP"
                         android:textColor="#D7E1EC"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -350,20 +418,85 @@
 
                 <Button
                     android:id="@+id/btnApps"
-                    android:elevation="6dp"
-                    android:stateListAnimator="@animator/btn_elev"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_marginTop="10dp"
-                    android:layout_weight="1"
+                    android:layout_weight="0.85"
                     android:background="@drawable/bg_btn_pill_violet"
+                    android:contentDescription="All apps"
+                    android:elevation="6dp"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
+                    android:stateListAnimator="@animator/btn_elev"
                     android:text="ALL APPS"
                     android:textColor="#E9D5FF"
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="64dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_vol_pill"
+                android:orientation="vertical">
+
+                <Button
+                    android:id="@+id/btnChUp"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_btn_chevron"
+                    android:contentDescription="Channel up, hold to repeat"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="⌃"
+                    android:textColor="#E8EEF7"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:text="CH"
+                    android:textColor="#4FC3F7"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnChDown"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_btn_chevron"
+                    android:contentDescription="Channel down, hold to repeat"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="⌄"
+                    android:textColor="#E8EEF7"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
-</ScrollView>
+
+    <include
+        android:id="@+id/pageNumbers"
+        layout="@layout/page_numbers"
+        android:visibility="gone" />
+    <include
+        android:id="@+id/pageSettings"
+        layout="@layout/page_settings"
+        android:visibility="gone" />
+    <include
+        android:id="@+id/pageBrand"
+        layout="@layout/page_brand"
+        android:visibility="gone" />
+    <include
+        android:id="@+id/pageGuide"
+        layout="@layout/page_guide"
+        android:visibility="gone" />
+</FrameLayout>
