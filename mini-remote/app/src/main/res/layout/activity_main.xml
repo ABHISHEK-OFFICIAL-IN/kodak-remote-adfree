@@ -20,6 +20,8 @@
 
             <Button
                 android:id="@+id/btnPower"
+                android:elevation="6dp"
+                android:stateListAnimator="@animator/btn_elev"
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:background="@drawable/bg_btn_circle_red"
@@ -71,6 +73,8 @@
 
             <Button
                 android:id="@+id/btnSettings"
+                android:elevation="6dp"
+                android:stateListAnimator="@animator/btn_elev"
                 android:layout_width="56dp"
                 android:layout_height="56dp"
                 android:background="@drawable/bg_btn_circle"
@@ -91,6 +95,8 @@
 
             <Button
                 android:id="@+id/btnPrime"
+                android:elevation="6dp"
+                android:stateListAnimator="@animator/btn_elev"
                 android:layout_width="0dp"
                 android:layout_height="52dp"
                 android:layout_marginEnd="8dp"
@@ -105,6 +111,8 @@
 
             <Button
                 android:id="@+id/btnSource"
+                android:elevation="6dp"
+                android:stateListAnimator="@animator/btn_elev"
                 android:layout_width="58dp"
                 android:layout_height="58dp"
                 android:background="@drawable/bg_btn_circle"
@@ -117,6 +125,8 @@
 
             <Button
                 android:id="@+id/btnSonyLiv"
+                android:elevation="6dp"
+                android:stateListAnimator="@animator/btn_elev"
                 android:layout_width="0dp"
                 android:layout_height="52dp"
                 android:layout_marginStart="8dp"
@@ -188,6 +198,8 @@
 
             <Button
                 android:id="@+id/btnOk"
+                android:elevation="6dp"
+                android:stateListAnimator="@animator/btn_elev"
                 android:layout_width="112dp"
                 android:layout_height="112dp"
                 android:layout_gravity="center"
@@ -209,6 +221,8 @@
 
             <Button
                 android:id="@+id/btnBack"
+                android:elevation="6dp"
+                android:stateListAnimator="@animator/btn_elev"
                 android:layout_width="110dp"
                 android:layout_height="match_parent"
                 android:background="@drawable/bg_btn_pill"
@@ -225,6 +239,8 @@
 
             <Button
                 android:id="@+id/btnHome"
+                android:elevation="6dp"
+                android:stateListAnimator="@animator/btn_elev"
                 android:layout_width="110dp"
                 android:layout_height="match_parent"
                 android:background="@drawable/bg_btn_pill"
@@ -301,6 +317,8 @@
 
                     <Button
                         android:id="@+id/btnMute"
+                        android:elevation="6dp"
+                        android:stateListAnimator="@animator/btn_elev"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_marginEnd="6dp"
@@ -315,6 +333,8 @@
 
                     <Button
                         android:id="@+id/btnYouTube"
+                        android:elevation="6dp"
+                        android:stateListAnimator="@animator/btn_elev"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_marginStart="6dp"
@@ -330,6 +350,8 @@
 
                 <Button
                     android:id="@+id/btnApps"
+                    android:elevation="6dp"
+                    android:stateListAnimator="@animator/btn_elev"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_marginTop="10dp"

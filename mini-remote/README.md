@@ -3,12 +3,14 @@
 Chhota, ad-free Android remote jo phone ke **IR blaster** se seedha TV ko command bhejta hai.
 Koi Bluetooth, WiFi, internet ya analytics nahi.
 
-## UI / UX (v1.3)
+## UI / UX (v1.4)
 - Premium dark design: bada circular D-pad (purple OK ring), power/status/settings top row, back/home row, volume pill
-- Neon cyan/violet glow sirf press state par — halka aur fast
+- Buttons par **high-contrast borders + 3D raised effect** (gradient fill, bright stroke, elevation shadow; press par glow + sink)
+- Glow sirf press state par — halka aur fast
 - Feedback lightweight rakha gaya hai: pre-generated click sound (2 KB wav) + 20 ms haptic, koi animation/tone-generator overhead nahi
 - Status prime pill me green dot (IR na ho to amber dot)
 - **IR logic unchanged** — `NecEncoder` aur command table wahi hai
+- Build phone (Termux) par bhi ho sakta hai: `scripts/build-phone.sh` (aapt2 + javac + D8 + apksigner, sab aarch64)
 
 ## Logo (CSS se bana)
 [`logo/`](logo/) me logo pure HTML/CSS se design kiya gaya hai (`logo.html` + `logo.css`) aur WeasyPrint se render hokar app ka launcher icon bana hai. UI ka CSS preview bhi wahin hai (`ui-preview.html`).
