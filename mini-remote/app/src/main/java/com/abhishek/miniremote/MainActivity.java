@@ -35,6 +35,7 @@ public class MainActivity extends Activity {
 
     private ConsumerIrManager irManager;
     private boolean hasEmitter;
+    private UiEffects effects;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +43,7 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
 
         TextView status = findViewById(R.id.status);
+        effects = new UiEffects(this, findViewById(R.id.wave), status);
         irManager = (ConsumerIrManager) getSystemService(Context.CONSUMER_IR_SERVICE);
         hasEmitter = irManager != null && irManager.hasIrEmitter();
 
@@ -50,8 +52,19 @@ public class MainActivity extends Activity {
         for (int[] entry : BUTTONS) {
             Button button = findViewById(entry[0]);
             button.setEnabled(hasEmitter);
-            button.setOnClickListener(v -> transmit(entry[1]));
+            button.setOnClickListener(v -> {
+                effects.play(v);
+                transmit(entry[1]);
+            });
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (effects != null) {
+            effects.release();
+        }
+        super.onDestroy();
     }
 
     private void transmit(int command) {

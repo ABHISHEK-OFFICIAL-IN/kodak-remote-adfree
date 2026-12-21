@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Mini TV Remote</string>
-    <string name="ir_ready">IR Connected — point phone at TV</string>
+    <string name="ir_ready">IR Connected</string>
     <string name="ir_missing">IR not available on this phone</string>
     <string name="ir_error">IR send failed</string>
+    <string name="hint">Point the phone at the TV and tap a button</string>
 </resources>

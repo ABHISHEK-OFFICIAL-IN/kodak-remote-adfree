@@ -3,6 +3,13 @@
 Chhota, ad-free Android remote jo phone ke **IR blaster** se seedha TV ko command bhejta hai.
 Koi Bluetooth, WiFi, internet ya analytics nahi.
 
+## UI / UX (v1.1)
+- Neon cyan glass theme: dark gradient background, glass card, cyan glow
+- Power red glow, app shortcuts violet glow, navigation/volume cyan
+- Press feedback: button scale + glow halo + 30 ms haptic + short generated click tone
+- Status pill with pulsing dot and signal-wave animation
+- **IR logic unchanged** — `NecEncoder` aur command table wahi hai
+
 ## Button codes
 
 Sab NEC, carrier **38 kHz**, address `0x01`, 2 repeat frames (asli Thomson/Kodak remote se copy kiye gaye):
