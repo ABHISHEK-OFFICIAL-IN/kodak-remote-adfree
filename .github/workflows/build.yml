@@ -1,0 +1,93 @@
+name: Build ad-free remote APK
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install apktool
+        run: |
+          curl -fsSL -o apktool.jar \
+            https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar
+          printf '#!/usr/bin/env sh\nexec java -jar %s/apktool.jar "$@"\n' "$PWD" > apktool
+          chmod +x apktool
+          ./apktool --version
+
+      - name: Decode original APK
+        run: ./apktool d -f input/original.apk -o build/decoded
+
+      - name: Remove ads and tap-gate
+        run: python3 scripts/patch_ads.py build/decoded
+
+      - name: Rebuild APK
+        run: ./apktool b build/decoded -o build/unsigned.apk
+
+      - name: Align and sign
+        run: |
+          BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
+          echo "Using build tools: $BUILD_TOOLS"
+
+          "$BUILD_TOOLS/zipalign" -p -f 4 build/unsigned.apk build/aligned.apk
+
+          keytool -genkeypair -v \
+            -keystore build/release.jks -storetype JKS \
+            -alias adfree -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass adfree123 -keypass adfree123 \
+            -dname "CN=AdFree TV Remote, OU=Build, O=Community, L=NA, ST=NA, C=US" \
+            > /dev/null
+
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks build/release.jks \
+            --ks-key-alias adfree \
+            --ks-pass pass:adfree123 \
+            --key-pass pass:adfree123 \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --out build/kodak-remote-adfree.apk \
+            build/aligned.apk
+
+          "$BUILD_TOOLS/apksigner" verify --verbose build/kodak-remote-adfree.apk
+          ls -lh build/kodak-remote-adfree.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kodak-remote-adfree
+          path: build/kodak-remote-adfree.apk
+          if-no-files-found: error
+
+      - name: Publish release
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: adfree-v1.${{ github.run_number }}
+          name: Ad-free TV Remote v1.${{ github.run_number }}
+          body: |
+            Same Kodak / Thomson TV remote, with all ads and the
+            "Pending Taps (Watch Ad to boost)" restriction removed.
+
+            Install note: uninstall the old app first. This build uses its own
+            signing key, so Android will not update over the original app.
+          files: build/kodak-remote-adfree.apk
+          generate_release_notes: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
