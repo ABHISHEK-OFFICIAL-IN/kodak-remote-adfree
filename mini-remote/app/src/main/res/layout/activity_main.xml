@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingBottom="16dp"
+            android:text="@string/ir_ready"
+            android:textColor="#B0BEC5"
+            android:textSize="15sp" />
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alignmentMode="alignMargins"
+            android:columnCount="4"
+            android:columnOrderPreserved="false"
+            android:rowCount="5">
+
+            <Button
+                android:id="@+id/btnPower"
+                style="@style/RemoteButton"
+                android:text="Power" />
+
+            <Button
+                android:id="@+id/btnMute"
+                style="@style/RemoteButton"
+                android:text="Mute" />
+
+            <Button
+                android:id="@+id/btnApps"
+                style="@style/RemoteButton"
+                android:text="Apps" />
+
+            <Button
+                android:id="@+id/btnSettings"
+                style="@style/RemoteButton"
+                android:text="Settings" />
+
+            <Button
+                android:id="@+id/btnSource"
+                style="@style/RemoteButton"
+                android:text="Source" />
+
+            <Button
+                android:id="@+id/btnLeft"
+                style="@style/RemoteButton"
+                android:text="←" />
+
+            <Button
+                android:id="@+id/btnUp"
+                style="@style/RemoteButton"
+                android:text="↑" />
+
+            <Button
+                android:id="@+id/btnRight"
+                style="@style/RemoteButton"
+                android:text="→" />
+
+            <Button
+                android:id="@+id/btnDown"
+                style="@style/RemoteButton"
+                android:text="↓" />
+
+            <Button
+                android:id="@+id/btnOk"
+                style="@style/RemoteButton"
+                android:text="OK" />
+
+            <Button
+                android:id="@+id/btnBack"
+                style="@style/RemoteButton"
+                android:text="Back" />
+
+            <Button
+                android:id="@+id/btnHome"
+                style="@style/RemoteButton"
+                android:text="Home" />
+
+            <Button
+                android:id="@+id/btnVolUp"
+                style="@style/RemoteButton"
+                android:text="Vol +" />
+
+            <Button
+                android:id="@+id/btnVolDown"
+                style="@style/RemoteButton"
+                android:text="Vol −" />
+
+            <Button
+                android:id="@+id/btnPrime"
+                style="@style/RemoteButton"
+                android:text="Prime" />
+
+            <Button
+                android:id="@+id/btnYouTube"
+                style="@style/RemoteButton"
+                android:text="YouTube" />
+
+            <Button
+                android:id="@+id/btnSonyLiv"
+                style="@style/RemoteButton"
+                android:text="SonyLiv" />
+        </GridLayout>
+    </LinearLayout>
+</ScrollView>

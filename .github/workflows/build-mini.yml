@@ -1,0 +1,105 @@
+name: Build mini TV remote APK
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'mini-remote/**'
+      - '.github/workflows/build-mini.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'mini-remote/**'
+      - '.github/workflows/build-mini.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Ensure Android SDK platform
+        run: |
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)"
+          echo "y" | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Build unsigned APK
+        run: gradle -p mini-remote assembleRelease --no-daemon --stacktrace
+
+      - name: Align and sign
+        run: |
+          set -e
+          BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
+          echo "Using build tools: $BUILD_TOOLS"
+
+          SRC="mini-remote/app/build/outputs/apk/release/app-release-unsigned.apk"
+          test -f "$SRC"
+
+          mkdir -p build-mini
+          "$BUILD_TOOLS/zipalign" -p -f 4 "$SRC" build-mini/aligned.apk
+
+          keytool -genkeypair -v \
+            -keystore build-mini/release.jks -storetype JKS \
+            -alias mini -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass mini1234 -keypass mini1234 \
+            -dname "CN=Mini TV Remote, OU=Build, O=Community, L=NA, ST=NA, C=US" \
+            > /dev/null
+
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks build-mini/release.jks \
+            --ks-key-alias mini \
+            --ks-pass pass:mini1234 \
+            --key-pass pass:mini1234 \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --out build-mini/mini-remote.apk \
+            build-mini/aligned.apk
+
+          "$BUILD_TOOLS/apksigner" verify --verbose build-mini/mini-remote.apk
+          ls -lh build-mini/mini-remote.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mini-remote
+          path: build-mini/mini-remote.apk
+          if-no-files-found: error
+
+      - name: Publish release
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: mini-v1.${{ github.run_number }}
+          name: Mini TV Remote v1.${{ github.run_number }}
+          body: |
+            Chhota, ad-free IR remote for phones with an IR blaster.
+
+            - 17 buttons (Power, Mute, navigation, volume, app shortcuts)
+            - NEC 38 kHz codes copied from the original Thomson/Kodak remote
+            - No ads, no internet permission, no tracking
+            - Point the phone at the TV and tap a button
+
+            Install note: this app has its own signing key and a different
+            package name, so it can be installed alongside the older remote.
+          files: build-mini/mini-remote.apk
+          generate_release_notes: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

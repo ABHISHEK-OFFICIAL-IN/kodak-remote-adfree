@@ -2,6 +2,8 @@
 
 यह repository उसी TV remote app का **ad-free mod** है जिसे scan किया गया था।
 
+इसके अलावा [`mini-remote/`](mini-remote/) में एक छोटा, साफ़ IR remote app भी है — सिर्फ़ 17 बटन, बिना किसी विज्ञापन/इंटरनेट अनुमति के।
+
 ## क्या बदला है
 
 | Original | Is build |
